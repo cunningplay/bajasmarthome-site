@@ -186,7 +186,7 @@ footer details summary { cursor: pointer; color: #fff; font-weight: 600; }
 footer details p { max-width: 760px; }
 [hidden] { display: none !important; }
 </style>
-<link rel="stylesheet" href="assets/preview.css">
+<link rel="stylesheet" href="assets/preview.css?v=78821a9">
 </head>
 <body>
 
@@ -486,8 +486,8 @@ const start = saved || (/^en\b/i.test(navigator.language || "") ? "en" : "es");
 if (start !== "es") setLang(start);
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-// The house animation (assets/casa-tossa.svg, tools/build_hero.py): inlined so its layers and the captions share one clock.
-fetch("assets/casa-tossa.svg").then(r => r.text()).then(svg => {
+// The house animation (assets/casa-tossa.svg?v=78821a9, tools/build_hero.py): inlined so its layers and the captions share one clock.
+fetch("assets/casa-tossa.svg?v=78821a9").then(r => r.text()).then(svg => {
   const box = document.getElementById("house");
   box.innerHTML = svg;
   box.closest(".hero-house").classList.add("go");
@@ -519,6 +519,6 @@ form.addEventListener("submit", async (e) => {
   }
 });
 </script>
-<script src="assets/preview.js" defer></script>
+<script src="assets/preview.js?v=78821a9" defer></script>
 </body>
 </html>
