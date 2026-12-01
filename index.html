@@ -137,6 +137,48 @@ legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
 .thanks h3 { font-size: 24px; margin: 10px 0 6px; }
 .thanks p { color: var(--ink-2); margin: 0; }
 
+/* water & gas flow (18 s loop: street 0-7, pump 7-13, refill 13-18) */
+.flow { margin: 0; background: #12293a; border-radius: 22px; padding: 18px 18px 14px; box-shadow: var(--shadow); }
+.flow-svg { display: block; width: 100%; height: auto; font-family: Inter, sans-serif; }
+.roof { stroke: rgba(255,255,255,.18); stroke-width: 2; stroke-dasharray: 6 6; }
+.lbl-s { fill: rgba(255,255,255,.45); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.lbl { fill: #fff; font-size: 16px; font-weight: 700; }
+.pct { fill: #fff; font-size: 20px; font-weight: 800; }
+.pipe { fill: none; stroke: #2c475a; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.water { fill: none; stroke: #63c3c9; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 14; opacity: 0;
+  animation: flowdash .9s linear infinite, on-city 18s linear infinite; }
+@keyframes flowdash { to { stroke-dashoffset: -24; } }
+.w-city, .w-house { animation-name: flowdash, on-city; }
+.w-tank, .w-pump { animation-name: flowdash, on-pump; }
+.w-fill { animation-name: flowdash, on-fill; }
+@keyframes on-city { 0%, 37% { opacity: 1 } 40%, 70% { opacity: 0 } 73%, 100% { opacity: 1 } }
+@keyframes on-pump { 0%, 39% { opacity: 0 } 42%, 70% { opacity: 1 } 73%, 100% { opacity: 0 } }
+@keyframes on-fill { 0%, 72% { opacity: 0 } 75%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+.w-house { stroke: #8fd6db; }
+.tank { fill: #1b3547; }
+.tank-edge { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 2; }
+.lvl { transform-box: fill-box; transform-origin: 50% 100%; }
+.lvl-water { fill: #1f7a8c; animation: lvl-water 18s ease-in-out infinite; }
+@keyframes lvl-water { 0%, 39% { transform: scaleY(.8) } 70% { transform: scaleY(.62) } 97%, 100% { transform: scaleY(.8) } }
+.lvl-gas { fill: #e5734a; transform: scaleY(.72); }
+.pct-a, .pct-b { animation: 18s linear infinite; } .pct-a { animation-name: pct-a; } .pct-b { animation-name: pct-b; opacity: 0; }
+@keyframes pct-a { 0%, 45% { opacity: 1 } 47%, 85% { opacity: 0 } 87%, 100% { opacity: 1 } }
+@keyframes pct-b { 0%, 45% { opacity: 0 } 47%, 85% { opacity: 1 } 87%, 100% { opacity: 0 } }
+.node rect, .node path { fill: #24445a; stroke: rgba(255,255,255,.22); stroke-width: 2; }
+.node text { fill: #fff; font-size: 16px; font-weight: 700; }
+.house path { fill: #2a5068; }
+.pump-box { animation: pump 18s linear infinite; }
+@keyframes pump { 0%, 39% { stroke: rgba(255,255,255,.22); fill: #24445a } 42%, 70% { stroke: #f2b04c; fill: #3a4a3e } 73%, 100% { stroke: rgba(255,255,255,.22); fill: #24445a } }
+.flow-caps { position: relative; height: 40px; margin-top: 6px; }
+.flow-cap { position: absolute; inset: 0; text-align: center; color: #fff; font: 600 15px/1.35 Inter, sans-serif; opacity: 0; animation: 18s linear infinite; }
+.f1 { animation-name: fc1; } .f2 { animation-name: fc2; } .f3 { animation-name: fc3; }
+@keyframes fc1 { 0%, 1% { opacity: 0 } 3%, 36% { opacity: 1 } 38%, 100% { opacity: 0 } }
+@keyframes fc2 { 0%, 38% { opacity: 0 } 40%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
+@keyframes fc3 { 0%, 72% { opacity: 0 } 74%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .water, .lvl-water, .pump-box, .flow-cap, .pct-a, .pct-b { animation: none !important; }
+  .w-city, .w-house { opacity: 1; } .lvl-water { transform: scaleY(.8); } .f1 { opacity: 1; } }
+@media (max-width: 600px) { .flow-svg text { font-size: 26px; } .flow-svg .pct { font-size: 28px; } .flow-svg .lbl-s { display: none; } }
+@media (max-width: 520px) { .flow { padding: 10px 8px 8px; } .flow-cap { font-size: 13px; } .flow-caps { height: 48px; } }
 footer { background: var(--ink); color: rgba(255, 255, 255, .75); padding: 40px 0; font-size: 14px; }
 footer .wrap { display: grid; gap: 18px; }
 footer .brand { color: #fff; }
@@ -144,6 +186,7 @@ footer details summary { cursor: pointer; color: #fff; font-weight: 600; }
 footer details p { max-width: 760px; }
 [hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="assets/preview.css">
 </head>
 <body>
 
@@ -196,19 +239,72 @@ footer details p { max-width: 760px; }
       <h2 data-i18n="what.title">Una casa que se cuida sola y es fácil de usar</h2>
       <p class="sub" data-i18n="what.sub">Elige lo que te interesa: todo funciona junto y se controla desde una sola app, una pantalla en la entrada o con la voz. Nada de una app para cada cosa.</p>
       <div class="grid">
-        <div class="card"><div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
-          <h3 data-i18n="f.light.t">Iluminación</h3><p data-i18n="f.light.d">Luces que se atenúan, escenas para cenar o ver una película, y todo apagado al salir.</p></div>
-        <div class="card"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3 data-i18n="f.sec.t">Seguridad</h3><p data-i18n="f.sec.d">Cámaras, timbre con video y alarmas de humo y monóxido que te avisan donde estés.</p></div>
-        <div class="card"><div class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <h3 data-i18n="f.gate.t">Acceso</h3><p data-i18n="f.gate.d">El portón del fraccionamiento, en la misma app que controla toda tu casa. Comparte llaves temporales con visitas.</p></div>
-        <div class="card"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.5a7.5 7.5 0 1 0 11.4 0z"/></svg></div>
-          <h3 data-i18n="f.tank.t">Gas y agua</h3><p data-i18n="f.tank.d">Mira el nivel del tanque de gas y del tinaco de la azotea sin subir, y recibe aviso antes de que se acaben.</p></div>
-        <div class="card"><div class="ic e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
-          <h3 data-i18n="f.energy.t">Energía</h3><p data-i18n="f.energy.d">Entiende tu consumo de luz, el calentador y los aparatos, y protege lo importante cuando se va la luz.</p></div>
-        <div class="card"><div class="ic f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3 data-i18n="f.av.t">Audio y video</h3><p data-i18n="f.av.d">Tele, música y bocinas en un solo control, bien instalados y sin cables a la vista.</p></div>
+        <div class="card pv" data-pv="light" role="button" tabindex="0"><div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <h3 data-i18n="f.light.t">Iluminación</h3><p data-i18n="f.light.d">Luces que se atenúan, escenas para cenar o ver una película, y todo apagado al salir.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="sec" role="button" tabindex="0"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3 data-i18n="f.sec.t">Seguridad</h3><p data-i18n="f.sec.d">Cámaras, timbre con video y alarmas de humo y monóxido que te avisan donde estés.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="gate" role="button" tabindex="0"><div class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 data-i18n="f.gate.t">Acceso</h3><p data-i18n="f.gate.d">El portón del fraccionamiento, en la misma app que controla toda tu casa. Comparte llaves temporales con visitas.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="tank" role="button" tabindex="0"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.5a7.5 7.5 0 1 0 11.4 0z"/></svg></div>
+          <h3 data-i18n="f.tank.t">Gas y agua</h3><p data-i18n="f.tank.d">Mira el nivel del tanque de gas y del tinaco de la azotea sin subir, y recibe aviso antes de que se acaben.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="energy" role="button" tabindex="0"><div class="ic e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <h3 data-i18n="f.energy.t">Energía</h3><p data-i18n="f.energy.d">Entiende tu consumo de luz, el calentador y los aparatos, y protege lo importante cuando se va la luz.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="av" role="button" tabindex="0"><div class="ic f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3 data-i18n="f.av.t">Audio y video</h3><p data-i18n="f.av.d">Tele, música y bocinas en un solo control, bien instalados y sin cables a la vista.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
       </div>
+    </div>
+  </section>
+
+  <section id="agua">
+    <div class="wrap">
+      <p class="kicker" data-i18n="water.kicker">Agua y gas</p>
+      <h2 data-i18n="water.title">Sabes cuánta agua y gas te queda, sin subir a la azotea</h2>
+      <p class="sub" data-i18n="water.sub">El sistema sigue el agua de la calle, el tinaco y la bomba, y el nivel del tanque de gas. Si algo falla o se está acabando, te avisa.</p>
+      <figure class="flow" aria-hidden="true">
+        <svg viewBox="0 0 900 370" class="flow-svg">
+          <defs>
+            <clipPath id="tk"><rect x="116" y="36" width="108" height="92" rx="16"/></clipPath>
+            <clipPath id="gs"><rect x="742" y="34" width="56" height="96" rx="26"/></clipPath>
+          </defs>
+          <!-- roof -->
+          <line x1="40" y1="140" x2="860" y2="140" class="roof"/>
+          <text x="40" y="160" class="lbl-s" data-i18n="water.roof">Azotea</text>
+          <!-- pipes (base) -->
+          <path id="p-city" d="M110 300 H330" class="pipe"/>
+          <path id="p-filt" d="M450 300 H610" class="pipe"/>
+          <path id="p-fill" d="M70 270 V90 H116" class="pipe"/>
+          <path id="p-tank" d="M170 128 V200 H330" class="pipe"/>
+          <path id="p-pump" d="M450 200 H560 V270 H610" class="pipe"/>
+          <!-- flowing water -->
+          <path d="M110 300 H330" class="water w-city"/>
+          <path d="M450 300 H610" class="water w-house"/>
+          <path d="M70 270 V90 H116" class="water w-fill"/>
+          <path d="M170 128 V200 H330" class="water w-tank"/>
+          <path d="M450 200 H560 V270 H610" class="water w-pump"/>
+          <!-- tinaco -->
+          <rect x="116" y="36" width="108" height="92" rx="16" class="tank"/>
+          <g clip-path="url(#tk)"><rect x="116" y="36" width="108" height="92" class="lvl lvl-water"/></g>
+          <rect x="116" y="36" width="108" height="92" rx="16" class="tank-edge"/>
+          <text x="170" y="24" class="lbl" text-anchor="middle" data-i18n="water.tank">Tinaco</text>
+          <text x="170" y="92" class="pct" text-anchor="middle"><tspan class="pct-a">80 %</tspan><tspan class="pct-b" x="170">62 %</tspan></text>
+          <!-- gas -->
+          <rect x="742" y="34" width="56" height="96" rx="26" class="tank"/>
+          <g clip-path="url(#gs)"><rect x="742" y="34" width="56" height="96" class="lvl lvl-gas"/></g>
+          <rect x="742" y="34" width="56" height="96" rx="26" class="tank-edge"/>
+          <text x="770" y="24" class="lbl" text-anchor="middle" data-i18n="water.gas">Gas LP</text>
+          <text x="770" y="92" class="pct" text-anchor="middle">72 %</text>
+          <!-- nodes -->
+          <g class="node"><rect x="20" y="270" width="90" height="60" rx="14"/><text x="65" y="306" text-anchor="middle" data-i18n="water.street">Calle</text></g>
+          <g class="node"><rect x="330" y="270" width="120" height="60" rx="14"/><text x="390" y="306" text-anchor="middle" data-i18n="water.filters">Filtros</text></g>
+          <g class="node pump"><rect x="330" y="170" width="120" height="60" rx="14" class="pump-box"/><text x="390" y="206" text-anchor="middle" data-i18n="water.pump">Bomba</text></g>
+          <g class="node house"><path d="M610 250 L690 196 L770 250 V340 H610 Z"/><text x="690" y="300" text-anchor="middle" data-i18n="water.house">Casa</text></g>
+        </svg>
+        <figcaption class="flow-caps">
+          <span class="flow-cap f1" data-i18n="water.cap1">El agua de la calle pasa por los filtros a la casa</span>
+          <span class="flow-cap f2" data-i18n="water.cap2">¿Sin presión? La bomba toma agua del tinaco, y lo ves bajar</span>
+          <span class="flow-cap f3" data-i18n="water.cap3">Regresa la presión: el tinaco se vuelve a llenar</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -331,6 +427,14 @@ const EN = {
   "f.tank.t": "Gas & water", "f.tank.d": "See your gas tank and rooftop water tank levels without climbing up, with a heads-up before they run out.",
   "f.energy.t": "Energy", "f.energy.d": "Understand your power use, the water heater and appliances, and keep what matters running in an outage.",
   "f.av.t": "Audio & video", "f.av.d": "TV, music and speakers on one remote, installed cleanly with no cables showing.",
+  "pv.hint": "See it in the app →",
+  "water.kicker": "Water & gas", "water.title": "Know how much water and gas you have, without climbing to the roof",
+  "water.sub": "The system follows the street water, the rooftop tank and the pump, and your gas tank level. If something fails or runs low, it lets you know.",
+  "water.roof": "Roof", "water.tank": "Water tank", "water.gas": "LP gas", "water.street": "Street", "water.filters": "Filters",
+  "water.pump": "Pump", "water.house": "House",
+  "water.cap1": "Street water runs through the filters into the house",
+  "water.cap2": "No pressure? The pump draws from the rooftop tank, and you watch it drop",
+  "water.cap3": "Pressure's back: the tank refills",
   "how.kicker": "How it will work", "how.title": "Simple, start to finish",
   "how.sub": "We know these homes inside out, so installs are clean and quick.",
   "s1.t": "Sign up", "s1.d": "Leave your details and what interests you. We'll let you know when spots open.",
@@ -415,5 +519,6 @@ form.addEventListener("submit", async (e) => {
   }
 });
 </script>
+<script src="assets/preview.js" defer></script>
 </body>
 </html>
