@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baja Smart Home · Tossá Residencial</title>
+<meta name="description" content="Automatización del hogar y audio/video para casas de Tossá Residencial, Tijuana. Regístrate para saber cuándo empezamos.">
+<meta property="og:title" content="Baja Smart Home · Tossá Residencial">
+<meta property="og:description" content="Tu casa en Tossá, inteligente desde el primer día. Regístrate para saber cuándo empezamos.">
+<meta name="theme-color" content="#0e2a3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a3b'/%3E%3Cpath d='M14 34 32 18l18 16v14a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z' fill='none' stroke='%23f2b04c' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%2363c3c9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e2a3b; --ink-2: #3c5566; --muted: #6b7f8c;
+  --sand: #f7f1e8; --sand-2: #efe5d6; --card: #ffffff; --line: #e3d8c8;
+  --ocean: #1f7a8c; --sea: #63c3c9; --sun: #f2b04c; --sunset: #e5734a;
+  --ok: #2f8f5b; --err: #c2442d;
+  --radius: 18px; --shadow: 0 10px 30px rgba(14, 42, 59, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand { font-family: Outfit, Inter, sans-serif; letter-spacing: -.01em; }
+a { color: var(--ocean); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+header { position: sticky; top: 0; z-index: 10; background: rgba(247, 241, 232, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 34px; }
+.nav { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+.lang button { border: 0; background: none; padding: 6px 12px; font: 600 13px Inter, sans-serif; color: var(--ink-2); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 22px;
+  font: 700 15px Outfit, Inter, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn-primary { background: var(--sunset); color: #fff; box-shadow: 0 6px 18px rgba(229, 115, 74, .35); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-small { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 520px) { .nav .btn-small { display: none; } }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #0e2a3b 0%, #164257 55%, #1f7a8c 100%); color: #fff; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2); font-size: 13px; font-weight: 600; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(242, 176, 76, .25); }
+.hero h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; margin: 18px 0 16px; font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--sun); }
+.hero p.lead { font-size: 18px; color: rgba(255, 255, 255, .82); max-width: 560px; margin: 0 0 28px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero .cta small { color: rgba(255, 255, 255, .7); }
+.hero-art { position: relative; aspect-ratio: 1; max-width: 420px; justify-self: center; width: 100%; }
+.hero-art svg { width: 100%; height: 100%; }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 72px; }
+  .hero-art { max-width: 280px; order: -1; }
+}
+
+/* sections */
+section { padding: 72px 0; }
+.kicker { font: 700 13px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ocean); margin: 0 0 8px; }
+h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 12px; }
+.sub { color: var(--ink-2); max-width: 640px; margin: 0 0 36px; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.card .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px; }
+.card .ic svg { width: 24px; height: 24px; }
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.ic.a { background: #fdf0d9; color: #b7791f; } .ic.b { background: #dff3f4; color: var(--ocean); } .ic.c { background: #fbe4da; color: var(--sunset); }
+.ic.d { background: #e4ecf7; color: #3b5b8c; } .ic.e { background: #e3f3e9; color: var(--ok); } .ic.f { background: #efe6f7; color: #7a4fa3; }
+
+.alt { background: var(--sand-2); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+.step { position: relative; padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--ink); color: #fff; font: 800 16px Outfit, sans-serif; margin-bottom: 12px; }
+.step h3 { margin: 0 0 6px; font-size: 18px; } .step p { margin: 0; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pillar { padding: 4px 0; } .pillar h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.pillar h3 svg { width: 22px; height: 22px; color: var(--ocean); flex: none; } .pillar p { margin: 0; color: var(--ink-2); font-size: 15px; }
+@media (max-width: 760px) { .pillars { grid-template-columns: 1fr; } }
+
+/* form */
+.signup { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+@media (max-width: 860px) { .signup { grid-template-columns: 1fr; } }
+form { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+label { display: block; font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+label .opt { font-weight: 500; color: var(--muted); }
+.field { margin-bottom: 16px; }
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 16px Inter, sans-serif; color: var(--ink); background: #fffdf9; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: transparent; }
+textarea { min-height: 96px; resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fffdf9; font-size: 14px; cursor: pointer; user-select: none; }
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--sea); outline-offset: 2px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); margin: 4px 0 18px; }
+.consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--ink); flex: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.status { margin-top: 14px; font-size: 15px; font-weight: 600; min-height: 1em; }
+.status.ok { color: var(--ok); } .status.err { color: var(--err); }
+.thanks { text-align: center; padding: 30px 10px; }
+.thanks svg { width: 56px; height: 56px; color: var(--ok); }
+.thanks h3 { font-size: 24px; margin: 10px 0 6px; }
+.thanks p { color: var(--ink-2); margin: 0; }
+
+footer { background: var(--ink); color: rgba(255, 255, 255, .75); padding: 40px 0; font-size: 14px; }
+footer .wrap { display: grid; gap: 18px; }
+footer .brand { color: #fff; }
+footer details summary { cursor: pointer; color: #fff; font-weight: 600; }
+footer details p { max-width: 760px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Baja Smart Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e2a3b"/><path d="M14 34 32 18l18 16v14a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="none" stroke="#f2b04c" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="38" r="5" fill="#63c3c9"/></svg>
+      Baja Smart Home
+    </a>
+    <div class="nav">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary btn-small" href="#registro" data-i18n="nav.cta">Regístrate</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge"><i></i><span data-i18n="hero.badge">Próximamente en Tossá Residencial</span></span>
+        <h1 data-i18n-html="hero.title">Tu casa en Tossá, <em>inteligente</em> desde el primer día.</h1>
+        <p class="lead" data-i18n="hero.lead">Automatización del hogar y audio/video, instalados y atendidos por vecinos de la zona. Diseñado a la medida de las casas de Tossá.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#registro" data-i18n="hero.cta">Avísame cuando empiecen</a>
+          <small data-i18n="hero.note">Sin compromiso · te escribimos cuando abramos lugares</small>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b04c"/><stop offset="1" stop-color="#e5734a"/></linearGradient>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset="1" stop-color="#efe5d6"/></linearGradient>
+          </defs>
+          <circle cx="290" cy="110" r="62" fill="url(#sun)" opacity=".95"/>
+          <path d="M40 330 Q120 300 200 320 T360 315 L360 360 L40 360Z" fill="#63c3c9" opacity=".35"/>
+          <path d="M70 200 200 100l130 100v130H70z" fill="url(#wall)"/>
+          <path d="M55 210 200 92l145 118" fill="none" stroke="#0e2a3b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="105" y="215" width="70" height="56" rx="8" fill="#fde7b6"/>
+          <rect x="105" y="215" width="70" height="56" rx="8" fill="none" stroke="#0e2a3b" stroke-width="5"/>
+          <rect x="215" y="230" width="62" height="100" rx="8" fill="#1f7a8c"/>
+          <circle cx="263" cy="282" r="5" fill="#f2b04c"/>
+          <g fill="none" stroke="#f2b04c" stroke-width="7" stroke-linecap="round">
+            <path d="M178 150a30 30 0 0 1 44 0"/><path d="M164 134a52 52 0 0 1 72 0" opacity=".7"/><path d="M150 118a74 74 0 0 1 100 0" opacity=".45"/>
+          </g>
+          <circle cx="200" cy="170" r="8" fill="#f2b04c"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 60 480 0 720 24 S1200 60 1440 20 V60 H0Z" fill="#f7f1e8"/></svg>
+  </div>
+
+  <section id="que">
+    <div class="wrap">
+      <p class="kicker" data-i18n="what.kicker">Lo que haremos</p>
+      <h2 data-i18n="what.title">Una casa que se cuida sola y es fácil de usar</h2>
+      <p class="sub" data-i18n="what.sub">Elige lo que te interesa; todo funciona junto, desde tu teléfono, una pantalla en la entrada o con la voz.</p>
+      <div class="grid">
+        <div class="card"><div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <h3 data-i18n="f.light.t">Iluminación</h3><p data-i18n="f.light.d">Luces que se atenúan, escenas para cenar o ver una película, y todo apagado al salir.</p></div>
+        <div class="card"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3 data-i18n="f.sec.t">Seguridad</h3><p data-i18n="f.sec.d">Cámaras, timbre con video y alarmas de humo y monóxido que te avisan donde estés.</p></div>
+        <div class="card"><div class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 data-i18n="f.gate.t">Acceso</h3><p data-i18n="f.gate.d">Abre el portón del fraccionamiento desde la app y comparte llaves temporales con visitas.</p></div>
+        <div class="card"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.5a7.5 7.5 0 1 0 11.4 0z"/></svg></div>
+          <h3 data-i18n="f.tank.t">Gas y agua</h3><p data-i18n="f.tank.d">Mira el nivel del tanque de gas y del tinaco de la azotea sin subir, y recibe aviso antes de que se acaben.</p></div>
+        <div class="card"><div class="ic e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <h3 data-i18n="f.energy.t">Energía</h3><p data-i18n="f.energy.d">Entiende tu consumo de luz, el calentador y los aparatos, y protege lo importante cuando se va la luz.</p></div>
+        <div class="card"><div class="ic f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3 data-i18n="f.av.t">Audio y video</h3><p data-i18n="f.av.d">Tele, música y bocinas en un solo control, bien instalados y sin cables a la vista.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="como">
+    <div class="wrap">
+      <p class="kicker" data-i18n="how.kicker">Cómo funcionará</p>
+      <h2 data-i18n="how.title">Simple, de principio a fin</h2>
+      <p class="sub" data-i18n="how.sub">Conocemos estas casas por dentro, así que la instalación es limpia y rápida.</p>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="s1.t">Regístrate</h3><p data-i18n="s1.d">Déjanos tus datos y lo que te interesa. Te avisamos cuando abramos lugares.</p></div>
+        <div class="step"><h3 data-i18n="s2.t">Platicamos</h3><p data-i18n="s2.d">Vemos juntos qué quieres para tu casa y armamos un plan a tu medida.</p></div>
+        <div class="step"><h3 data-i18n="s3.t">Instalamos</h3><p data-i18n="s3.d">Instalación profesional, ordenada y probada antes de entregarte la casa.</p></div>
+        <div class="step"><h3 data-i18n="s4.t">Te acompañamos</h3><p data-i18n="s4.d">Te enseñamos a usarla y seguimos cerca por si algo se necesita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="porque">
+    <div class="wrap">
+      <p class="kicker" data-i18n="why.kicker">Nuestra forma de hacerlo</p>
+      <h2 data-i18n="why.title">Tu casa, tus datos, tu control</h2>
+      <div class="pillars" style="margin-top:28px">
+        <div class="pillar"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg><span data-i18n="p1.t">Funciona sin internet</span></h3>
+          <p data-i18n="p1.d">El sistema vive dentro de tu casa. Si se cae el internet, las luces, alarmas y sensores siguen funcionando.</p></div>
+        <div class="pillar"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="p2.t">Privado</span></h3>
+          <p data-i18n="p2.d">Tus cámaras y tu información se quedan en casa. Sin cuotas obligatorias en la nube.</p></div>
+        <div class="pillar"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-i18n="p3.t">Hecho para durar</span></h3>
+          <p data-i18n="p3.d">Equipo fácil de conseguir en México y una plataforma abierta, para que tu casa no dependa de una sola marca.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="registro">
+    <div class="wrap signup">
+      <div>
+        <p class="kicker" data-i18n="form.kicker">Lista de espera · Tossá</p>
+        <h2 data-i18n="form.title">Sé de los primeros</h2>
+        <p class="sub" data-i18n="form.sub">Estamos preparando las primeras instalaciones en Tossá Residencial. Regístrate y te contactamos en cuanto empecemos. Sin compromiso.</p>
+      </div>
+      <form id="f" novalidate>
+        <div id="fields">
+          <div class="row">
+            <div class="field"><label for="nombre" data-i18n="l.name">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="telefono"><span data-i18n="l.phone">WhatsApp / teléfono</span> <span class="opt" data-i18n="l.opt">(opcional)</span></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel"></div>
+          </div>
+          <div class="field"><label for="email" data-i18n="l.email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="row">
+            <div class="field"><label for="situacion" data-i18n="l.status">Tu casa en Tossá</label>
+              <select id="situacion" name="situacion">
+                <option value="vivo" data-i18n="o.live">Ya vivo ahí</option>
+                <option value="entrega" data-i18n="o.soon">Me la entregan pronto</option>
+                <option value="interesado" data-i18n="o.looking">Estoy pensando en comprar</option>
+              </select></div>
+            <div class="field"><label for="idioma" data-i18n="l.lang">Idioma preferido</label>
+              <select id="idioma" name="idioma"><option value="es">Español</option><option value="en">English</option></select></div>
+          </div>
+          <fieldset>
+            <legend data-i18n="l.interests">¿Qué te interesa?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="intereses" value="iluminacion"><span data-i18n="f.light.t">Iluminación</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="seguridad"><span data-i18n="f.sec.t">Seguridad</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="acceso"><span data-i18n="f.gate.t">Acceso</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="gas_agua"><span data-i18n="f.tank.t">Gas y agua</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="energia"><span data-i18n="f.energy.t">Energía</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="audio_video"><span data-i18n="f.av.t">Audio y video</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="todo"><span data-i18n="o.all">Todo</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="mensaje"><span data-i18n="l.msg">Algo que quieras contarnos</span> <span class="opt" data-i18n="l.opt">(opcional)</span></label><textarea id="mensaje" name="mensaje"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="sitio">Sitio</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input type="checkbox" id="acepto" name="acepto" value="si" required><span data-i18n-html="l.consent">Acepto que Baja Smart Home use estos datos solo para contactarme sobre este servicio. <a href="#privacidad">Aviso de privacidad</a>.</span></label>
+          <button class="btn btn-primary" type="submit" id="enviar" data-i18n="l.submit">Registrarme</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="thanks" id="thanks" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+          <h3 data-i18n="t.title">¡Listo, ya estás en la lista!</h3>
+          <p data-i18n="t.body">Te escribiremos en cuanto empecemos las instalaciones en Tossá.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Baja Smart Home</span>
+    <span data-i18n="foot.tag">Automatización del hogar y audio/video · Tijuana, Baja California</span>
+    <details id="privacidad">
+      <summary data-i18n="priv.t">Aviso de privacidad</summary>
+      <p data-i18n="priv.d">Baja Smart Home recaba tu nombre, correo, teléfono (opcional) y tus intereses únicamente para avisarte cuando comencemos instalaciones en Tossá Residencial y darte seguimiento. No vendemos ni compartimos tus datos con terceros. Puedes pedir que los corrijamos o eliminemos en cualquier momento respondiendo a cualquiera de nuestros mensajes.</p>
+    </details>
+    <small>© <span id="yr">2026</span> Baja Smart Home</small>
+  </div>
+</footer>
+
+<script>
+// Google Apps Script web app URL (apps-script/Code.gs, deployed from the Google Sheet). Empty = the form shows an error.
+const FORM_ENDPOINT = "";
+
+const EN = {
+  "nav.cta": "Sign up",
+  "hero.badge": "Coming soon to Tossá Residencial",
+  "hero.title": "Your Tossá home, <em>smart</em> from day one.",
+  "hero.lead": "Home automation and audio/video, installed and supported by local neighbors. Designed around Tossá's homes.",
+  "hero.cta": "Let me know when you start",
+  "hero.note": "No commitment · we'll write when spots open",
+  "what.kicker": "What we'll do",
+  "what.title": "A home that looks after itself and is easy to use",
+  "what.sub": "Pick what interests you; it all works together, from your phone, a screen by the front door, or your voice.",
+  "f.light.t": "Lighting", "f.light.d": "Dimmable lights, scenes for dinner or a movie, and everything off when you leave.",
+  "f.sec.t": "Security", "f.sec.d": "Cameras, a video doorbell, and smoke and CO alarms that reach you wherever you are.",
+  "f.gate.t": "Access", "f.gate.d": "Open the community gate from the app and share temporary keys with guests.",
+  "f.tank.t": "Gas & water", "f.tank.d": "See your gas tank and rooftop water tank levels without climbing up, with a heads-up before they run out.",
+  "f.energy.t": "Energy", "f.energy.d": "Understand your power use, the water heater and appliances, and keep what matters running in an outage.",
+  "f.av.t": "Audio & video", "f.av.d": "TV, music and speakers on one remote, installed cleanly with no cables showing.",
+  "how.kicker": "How it will work", "how.title": "Simple, start to finish",
+  "how.sub": "We know these homes inside out, so installs are clean and quick.",
+  "s1.t": "Sign up", "s1.d": "Leave your details and what interests you. We'll let you know when spots open.",
+  "s2.t": "We talk", "s2.d": "We go over what you want for your home and put together a plan that fits.",
+  "s3.t": "We install", "s3.d": "A professional, tidy install, tested before we hand it over.",
+  "s4.t": "We stay close", "s4.d": "We show you how to use it and stay nearby if anything comes up.",
+  "why.kicker": "How we do it", "why.title": "Your home, your data, your control",
+  "p1.t": "Works without internet", "p1.d": "The system lives inside your home. If the internet drops, lights, alarms and sensors keep working.",
+  "p2.t": "Private", "p2.d": "Your cameras and information stay at home. No required cloud subscriptions.",
+  "p3.t": "Built to last", "p3.d": "Equipment that's easy to get in Mexico and an open platform, so your home doesn't depend on one brand.",
+  "form.kicker": "Waitlist · Tossá", "form.title": "Be one of the first",
+  "form.sub": "We're preparing the first installs in Tossá Residencial. Sign up and we'll reach out as soon as we start. No commitment.",
+  "l.name": "Name", "l.phone": "WhatsApp / phone", "l.opt": "(optional)", "l.email": "Email",
+  "l.status": "Your Tossá home", "o.live": "I live there", "o.soon": "Getting the keys soon", "o.looking": "Thinking about buying",
+  "l.lang": "Preferred language", "l.interests": "What interests you?", "o.all": "Everything",
+  "l.msg": "Anything you'd like to tell us",
+  "l.consent": "I agree that Baja Smart Home may use this information only to contact me about this service. <a href=\"#privacidad\">Privacy notice</a>.",
+  "l.submit": "Sign me up",
+  "t.title": "Done, you're on the list!", "t.body": "We'll write as soon as we start installs in Tossá.",
+  "foot.tag": "Home automation and audio/video · Tijuana, Baja California",
+  "priv.t": "Privacy notice",
+  "priv.d": "Baja Smart Home collects your name, email, phone (optional) and interests only to let you know when we start installs in Tossá Residencial and to follow up. We don't sell or share your data. You can ask us to correct or delete it at any time by replying to any of our messages.",
+  "err.required": "Please fill in your name, a valid email and accept the privacy notice.",
+  "err.send": "We couldn't send it. Please try again in a moment.",
+  "sending": "Sending…"
+};
+const ES_EXTRA = { "err.required": "Escribe tu nombre, un correo válido y acepta el aviso de privacidad.",
+  "err.send": "No pudimos enviarlo. Intenta de nuevo en un momento.", "sending": "Enviando…" };
+
+// Spanish comes from the page itself; keep a copy so the toggle can switch back.
+const ES = { ...ES_EXTRA };
+document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] ??= el.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(el => ES[el.dataset.i18nHtml] ??= el.innerHTML);
+let lang = "es";
+const tr = k => (lang === "en" ? EN : ES)[k] ?? ES[k] ?? k;
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.getElementById("idioma").value = l;
+  try { localStorage.setItem("bsh-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem("bsh-lang"); } catch (e) {}
+const start = saved || (/^en\b/i.test(navigator.language || "") ? "en" : "es");
+if (start !== "es") setLang(start);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const form = document.getElementById("f"), status = document.getElementById("status"), btn = document.getElementById("enviar");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  status.className = "status"; status.textContent = "";
+  const d = new FormData(form);
+  if (d.get("sitio")) return;                                   // spam bot filled the hidden field
+  const email = (d.get("email") || "").trim();
+  if (!(d.get("nombre") || "").trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !d.get("acepto")) {
+    status.className = "status err"; status.textContent = tr("err.required"); return;
+  }
+  const body = new URLSearchParams();
+  for (const k of ["nombre", "email", "telefono", "situacion", "idioma", "mensaje", "acepto"]) body.append(k, (d.get(k) || "").toString().trim());
+  body.append("intereses", d.getAll("intereses").join(", "));
+  body.append("idioma_pagina", lang);
+  btn.disabled = true; status.textContent = tr("sending");
+  try {
+    if (!FORM_ENDPOINT) throw new Error("no endpoint");
+    // Apps Script answers with a redirect the browser can't read cross-origin; no-cors still delivers the POST.
+    await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
+    document.getElementById("fields").hidden = true;
+    document.getElementById("thanks").hidden = false;
+  } catch (err) {
+    status.className = "status err"; status.textContent = tr("err.send"); btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
