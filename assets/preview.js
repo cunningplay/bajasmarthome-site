@@ -13,7 +13,7 @@
       sec: "Seguridad", secSt: "Todo en orden", cams: "Cámaras", c_front: "Entrada", c_back: "Patio", c_side: "Pasillo lateral", c_door: "Timbre",
       live: "EN VIVO", events: "Hoy", e_ring: "Tocaron el timbre", e_pkg: "Paquete en la puerta", e_move: "Movimiento en el patio",
       alarms: "Alarmas de humo y CO", alarmsOk: "4 alarmas · todo bien", alarmsTest: "Probadas hace 12 días",
-      gate: "Acceso", gateSt: "Portón del fraccionamiento", open: "Abrir portón", opening: "Abriendo…", opened: "Abierto · se cierra solo",
+      gateCam: "Portón · entrada", gate: "Acceso", gateSt: "Portón del fraccionamiento", open: "Abrir portón", opening: "Abriendo…", opened: "Abierto · se cierra solo",
       keys: "Llaves temporales", k1: "Visita de la familia", k1d: "Vence hoy 11:00 p.m.", k2: "Jardinero", k2d: "Martes 8:00–12:00",
       newKey: "+ Nueva llave",
       tank: "Agua y gas", tankSt: "Todo normal", t_tank: "Tinaco", t_tankd: "880 L · dura ~3 días", t_gas: "Gas LP", t_gasd: "~41 días · pide a los 20 %",
@@ -34,7 +34,7 @@
       sec: "Security", secSt: "All clear", cams: "Cameras", c_front: "Front", c_back: "Backyard", c_side: "Side path", c_door: "Doorbell",
       live: "LIVE", events: "Today", e_ring: "Someone rang the doorbell", e_pkg: "Package at the door", e_move: "Motion in the backyard",
       alarms: "Smoke & CO alarms", alarmsOk: "4 alarms · all good", alarmsTest: "Tested 12 days ago",
-      gate: "Access", gateSt: "Community gate", open: "Open gate", opening: "Opening…", opened: "Open · closes by itself",
+      gateCam: "Gate · entrance", gate: "Access", gateSt: "Community gate", open: "Open gate", opening: "Opening…", opened: "Open · closes by itself",
       keys: "Temporary keys", k1: "Family visit", k1d: "Expires today 11:00 p.m.", k2: "Gardener", k2d: "Tuesdays 8:00–12:00",
       newKey: "+ New key",
       tank: "Water & gas", tankSt: "All normal", t_tank: "Water tank", t_tankd: "880 L · lasts ~3 days", t_gas: "LP gas", t_gasd: "~41 days · reorder at 20 %",
@@ -82,7 +82,7 @@
       <div class="sec-label">${t("alarms")}</div>
       <div class="tile"><b class="ok">✓ ${t("alarmsOk")}</b><small>${t("alarmsTest")}</small></div>${note()}`,
     gate: () => `${head("gate", t("gateSt"))}
-      <div class="gate-wrap"><div class="gate-vis" id="gv"><span class="rail"></span><span class="bars">${"<i></i>".repeat(9)}</span></div>
+      <div class="gate-wrap"><div class="gate-vis cam" id="gv"><img src="assets/porton.jpg" alt=""><span class="lab">${t("gateCam")}</span><span class="live">${t("live")}</span><span class="gate-state" id="gs"></span></div>
         <div class="g" style="align-content:center"><button class="pill on gate-btn" id="gb">${t("open")}</button></div></div>
       <div class="sec-label">${t("keys")}</div>
       <div class="g">${[["k1", "k1d"], ["k2", "k2d"]].map(([a, b]) => `<div class="tile key"><span class="qr"></span><div><b>${t(a)}</b><small>${t(b)}</small></div></div>`).join("")}
@@ -166,8 +166,8 @@
     const gb = e.target.closest("#gb");
     if (gb && !gb.disabled) {
       const gv = app.querySelector("#gv");
-      gb.disabled = true; gb.textContent = t("opening"); gv.classList.add("open");
-      setTimeout(() => { gb.textContent = t("opened"); }, 2400);
+      gb.disabled = true; gb.textContent = t("opening"); gv.classList.add("open"); app.querySelector("#gs").textContent = t("opening");
+      setTimeout(() => { gb.textContent = t("opened"); app.querySelector("#gs").textContent = "✓ " + t("opened"); }, 2400);
       setTimeout(() => { gv.classList.remove("open"); gb.textContent = t("open"); gb.disabled = false; }, 6500);
     }
     const pad = e.target.closest(".pad button");
