@@ -92,3 +92,43 @@
 .gate-state { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%) translateY(8px); opacity: 0; transition: opacity .3s, transform .3s;
   background: rgba(22, 35, 58, .88); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; white-space: nowrap; }
 .gate-vis.open .gate-state { opacity: 1; transform: translateX(-50%); }
+
+/* entry screen */
+.console { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .console { grid-template-columns: 1fr; } }
+.clock { font: 800 46px Outfit, Inter, sans-serif; line-height: 1; } .clock small { font-size: 18px; color: var(--sub); }
+.c-wx { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--on); } .c-wx svg { width: 22px; height: 22px; }
+.c-photo { padding: 0; min-height: 130px; } .c-photo .ph { position: absolute; inset: 0; background:
+  radial-gradient(circle at 75% 30%, #f6c27a 0 12%, transparent 13%), linear-gradient(180deg, #f2a66a 0%, #d9707a 45%, #4a5d8c 46%, #2c4a6e 100%); animation: kb 14s ease-in-out infinite alternate; }
+@keyframes kb { to { transform: scale(1.12) translate(-3%, 2%); } }
+.row-i { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; } .row-i svg { width: 18px; height: 18px; color: var(--on); }
+.ev { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(255, 255, 255, .06); font-size: 14px; }
+.scene { min-height: 64px; display: flex; align-items: flex-end; } .scene.s0 { background: linear-gradient(135deg, #4b2f6b, #2b2d55); }
+.scene.s1 { background: linear-gradient(135deg, #6b4a24, #3e2f22); } .scene.s2 { background: linear-gradient(135deg, #1f3a5f, #182a44); } .scene.s3 { background: linear-gradient(135deg, #6b2f45, #3f2236); }
+.bye { width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 18px; font-size: 17px; }
+.bye svg { width: 22px; height: 22px; } .bye small { font-weight: 500; opacity: .7; } .bye.done { background: var(--ok); }
+/* weather */
+.w-alert { display: flex; align-items: center; gap: 12px; background: rgba(240, 160, 90, .16); box-shadow: inset 0 0 0 1px rgba(240, 160, 90, .5); }
+.w-alert svg { width: 24px; height: 24px; color: var(--warn); flex: none; } .w-alert b { color: #ffd2a8; }
+.w-now { display: flex; align-items: center; gap: 14px; } .w-ic svg { width: 30px; height: 30px; color: var(--on); display: block; }
+.w-now .w-ic svg { width: 54px; height: 54px; animation: spin 24s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.w-days { grid-template-columns: repeat(5, minmax(0, 1fr)); } .day { text-align: center; display: grid; justify-items: center; gap: 4px; padding: 10px 4px; }
+/* voice */
+.chat { display: grid; gap: 8px; padding: 4px 2px; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 18px; font-size: 15px; opacity: 0; animation: pop .35s ease-out forwards; }
+.msg.me { justify-self: end; background: var(--act); color: var(--acttxt); border-bottom-right-radius: 6px; font-weight: 600; }
+.msg.house { justify-self: start; background: var(--card); border-bottom-left-radius: 6px; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mic { display: grid; place-items: center; margin: 14px 0 4px; } .mic span { width: 64px; height: 64px; border-radius: 50%; background: var(--on); color: var(--acttxt); display: grid; place-items: center;
+  animation: ping 1.6s ease-out infinite; } .mic svg { width: 28px; height: 28px; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(245, 194, 107, .55); } 100% { box-shadow: 0 0 0 18px rgba(245, 194, 107, 0); } }
+/* appliances */
+.apl, .robot { display: flex; align-items: center; gap: 12px; } .apl small, .robot small { display: block; }
+.ring { --p: 0; width: 54px; height: 54px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: conic-gradient(var(--on) calc(var(--p) * 1%), var(--raised) 0); }
+.ring span { width: 44px; height: 44px; border-radius: 50%; background: var(--card); display: grid; place-items: center; } .ring svg { width: 22px; height: 22px; }
+.apl.done .ring { background: conic-gradient(var(--ok) 100%, var(--raised) 0); } .apl.done small { color: var(--ok); } .apl.ok .ring { background: conic-gradient(var(--ok) 100%, var(--raised) 0); }
+.ring.run svg { animation: spin 2.4s linear infinite; }
+.pill.mini { padding: 6px 12px; font-size: 13px; margin-top: 6px; }
+.chips2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .chips2 span { padding: 4px 10px; border-radius: 999px; background: var(--raised); font-size: 13px; }
+.chips2 span.on { background: var(--act); color: var(--acttxt); font-weight: 700; }

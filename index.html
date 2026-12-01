@@ -83,8 +83,10 @@ section { padding: 72px 0; }
 h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 12px; }
 .sub { color: var(--ink-2); max-width: 640px; margin: 0 0 36px; font-size: 17px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; background: linear-gradient(135deg, #fff 0%, #fdf6ea 100%); }
+.card.wide .ic { margin: 0; width: 56px; height: 56px; } .card.wide h3 { font-size: 22px; } .card.wide p { font-size: 16px; max-width: 760px; }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .card.wide { grid-template-columns: 1fr; } }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
 .card .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px; }
 .card .ic svg { width: 24px; height: 24px; }
@@ -239,18 +241,26 @@ footer details p { max-width: 760px; }
       <h2 data-i18n="what.title">Una casa que se cuida sola y es fácil de usar</h2>
       <p class="sub" data-i18n="what.sub">Elige lo que te interesa: todo funciona junto y se controla desde una sola app, una pantalla en la entrada o con la voz. Nada de una app para cada cosa.</p>
       <div class="grid">
+        <div class="card pv wide" data-pv="console" role="button" tabindex="0"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M7 9h4M7 12h6"/></svg></div>
+          <div class="txt"><h3 data-i18n="f.console.t">Pantalla de entrada</h3><p data-i18n="f.console.d">Una pantalla en la pared que lo resume todo: hora, clima, el calendario de la familia, la lista del súper, fotos y escenas. Al salir, un toque en «Adiós» apaga la casa y te confirma que todo quedó cerrado.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div></div>
         <div class="card pv" data-pv="light" role="button" tabindex="0"><div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
           <h3 data-i18n="f.light.t">Iluminación</h3><p data-i18n="f.light.d">Luces que se atenúan, escenas para cenar o ver una película, y todo apagado al salir.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
         <div class="card pv" data-pv="sec" role="button" tabindex="0"><div class="ic c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
           <h3 data-i18n="f.sec.t">Seguridad</h3><p data-i18n="f.sec.d">Cámaras, timbre con video y alarmas de humo y monóxido que te avisan donde estés.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
         <div class="card pv" data-pv="gate" role="button" tabindex="0"><div class="ic d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <h3 data-i18n="f.gate.t">Acceso</h3><p data-i18n="f.gate.d">El portón del fraccionamiento, en la misma app que controla toda tu casa. Comparte llaves temporales con visitas.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+          <h3 data-i18n="f.gate.t">Acceso</h3><p data-i18n="f.gate.d">El portón del fraccionamiento, en la misma app que controla toda tu casa. Comparte llaves temporales y el Wi-Fi de visitas con un código QR.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
         <div class="card pv" data-pv="tank" role="button" tabindex="0"><div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9.5a7.5 7.5 0 1 0 11.4 0z"/></svg></div>
-          <h3 data-i18n="f.tank.t">Gas y agua</h3><p data-i18n="f.tank.d">Mira el nivel del tanque de gas y del tinaco de la azotea sin subir, y recibe aviso antes de que se acaben.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+          <h3 data-i18n="f.tank.t">Gas y agua</h3><p data-i18n="f.tank.d">Mira el nivel del tanque de gas y del tinaco de la azotea sin subir, y recibe aviso antes de que se acaben. También cuida los filtros y el agua para beber.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
         <div class="card pv" data-pv="energy" role="button" tabindex="0"><div class="ic e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
-          <h3 data-i18n="f.energy.t">Energía</h3><p data-i18n="f.energy.d">Entiende tu consumo de luz, el calentador y los aparatos, y protege lo importante cuando se va la luz.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+          <h3 data-i18n="f.energy.t">Energía</h3><p data-i18n="f.energy.d">Entiende tu consumo y tu recibo de CFE, el calentador y los aparatos, y protege lo importante cuando se va la luz.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
         <div class="card pv" data-pv="av" role="button" tabindex="0"><div class="ic f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <h3 data-i18n="f.av.t">Audio y video</h3><p data-i18n="f.av.d">Tele, música y bocinas en un solo control, bien instalados y sin cables a la vista.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div>
+        <div class="card pv" data-pv="weather" role="button" tabindex="0"><div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg></div>
+          <div class="txt"><h3 data-i18n="f.weather.t">Clima</h3><p data-i18n="f.weather.d">Pronóstico, temperatura de afuera y avisos de viento o calor para que guardes los cojines o prendas el aire a tiempo.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div></div>
+        <div class="card pv" data-pv="voice" role="button" tabindex="0"><div class="ic f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
+          <div class="txt"><h3 data-i18n="f.voice.t">Voz</h3><p data-i18n="f.voice.d">Habla con tu casa en español o inglés: «agrega leche a la lista», «buenas noches». También con Siri en tu iPhone.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div></div>
+        <div class="card pv" data-pv="appliances" role="button" tabindex="0"><div class="ic e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/></svg></div>
+          <div class="txt"><h3 data-i18n="f.appliances.t">Aparatos y limpieza</h3><p data-i18n="f.appliances.d">Te avisa cuando la lavadora, la secadora o el lavavajillas terminan, y la aspiradora robot limpia los cuartos que elijas.</p><span class="pv-hint" data-i18n="pv.hint">Ver en la app →</span></div></div>
       </div>
     </div>
   </section>
@@ -370,6 +380,10 @@ footer details p { max-width: 760px; }
               <label class="chip"><input type="checkbox" name="intereses" value="gas_agua"><span data-i18n="f.tank.t">Gas y agua</span></label>
               <label class="chip"><input type="checkbox" name="intereses" value="energia"><span data-i18n="f.energy.t">Energía</span></label>
               <label class="chip"><input type="checkbox" name="intereses" value="audio_video"><span data-i18n="f.av.t">Audio y video</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="pantalla"><span data-i18n="f.console.t">Pantalla de entrada</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="clima"><span data-i18n="f.weather.t">Clima</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="voz"><span data-i18n="f.voice.t">Voz</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="aparatos"><span data-i18n="f.appliances.t">Aparatos y limpieza</span></label>
               <label class="chip"><input type="checkbox" name="intereses" value="todo"><span data-i18n="o.all">Todo</span></label>
             </div>
           </fieldset>
@@ -423,9 +437,13 @@ const EN = {
   "what.sub": "Pick what interests you: it all works together and runs from one app, a screen by the front door, or your voice. No more one app per device.",
   "f.light.t": "Lighting", "f.light.d": "Dimmable lights, scenes for dinner or a movie, and everything off when you leave.",
   "f.sec.t": "Security", "f.sec.d": "Cameras, a video doorbell, and smoke and CO alarms that reach you wherever you are.",
-  "f.gate.t": "Access", "f.gate.d": "The community gate, in the same app that runs your whole home. Share temporary keys with guests.",
-  "f.tank.t": "Gas & water", "f.tank.d": "See your gas tank and rooftop water tank levels without climbing up, with a heads-up before they run out.",
-  "f.energy.t": "Energy", "f.energy.d": "Understand your power use, the water heater and appliances, and keep what matters running in an outage.",
+  "f.gate.t": "Access", "f.gate.d": "The community gate, in the same app that runs your whole home. Share temporary keys and guest Wi-Fi with a QR code.",
+  "f.tank.t": "Gas & water", "f.tank.d": "See your gas tank and rooftop water tank levels without climbing up, with a heads-up before they run out. It also looks after your filters and drinking water.",
+  "f.energy.t": "Energy", "f.energy.d": "Understand your power use and your CFE bill, the water heater and appliances, and keep what matters running in an outage.",
+  "f.console.t": "Entry screen", "f.console.d": "A wall screen that sums it all up: time, weather, the family calendar, the shopping list, photos and scenes. When you leave, one tap on \u201cGoodbye\u201d turns the house off and confirms it's all closed up.",
+  "f.weather.t": "Weather", "f.weather.d": "Forecast, outdoor temperature and wind or heat alerts, so you bring in the cushions or start the A/C in time.",
+  "f.voice.t": "Voice", "f.voice.d": "Talk to your home in Spanish or English: \u201cadd milk to the list\u201d, \u201cgood night\u201d. Siri on your iPhone works too.",
+  "f.appliances.t": "Appliances & cleaning", "f.appliances.d": "Get told when the washer, dryer or dishwasher finish, and the robot vacuum cleans the rooms you pick.",
   "f.av.t": "Audio & video", "f.av.d": "TV, music and speakers on one remote, installed cleanly with no cables showing.",
   "pv.hint": "See it in the app →",
   "water.kicker": "Water & gas", "water.title": "Know how much water and gas you have, without climbing to the roof",

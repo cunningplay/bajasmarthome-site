@@ -3,6 +3,21 @@
 (() => {
   const D = {
     es: {
+      console: "Pantalla de entrada", consoleSt: "3 en casa · todo cerrado", c_date: "martes 1 de diciembre", c_weather: "24° · Soleado",
+      c_today: "Hoy", c_ev1: "Clase de natación", c_ev1h: "5:00 p.m.", c_ev2: "Cena con los abuelos", c_ev2h: "8:00 p.m.",
+      c_shop: "Compras", c_shopd: "5 cosas · leche, huevo, café…", c_bye: "Adiós", c_byed: "Apaga todo al salir",
+      sc_party: "Fiesta",
+      weather: "Clima", weatherSt: "Soleado · 24°", w_alert: "Viento fuerte esta tarde · guarda los cojines del patio", w_feels: "Se siente como 26° · humedad 48 %",
+      w_in: "Adentro", w_in1: "Sala 23°", w_in2: "Recámaras 22°",
+      d0: "Hoy", d1: "Mié", d2: "Jue", d3: "Vie", d4: "Sáb",
+      voice: "Voz", voiceSt: "Español · English · Siri",
+      v1: "Agrega leche a la lista", v1r: "Listo, agregué leche a Compras.",
+      v2: "¿Cuánto gas queda?", v2r: "72 %. Te alcanza para unos 41 días.",
+      v3: "Buenas noches", v3r: "Apagué la planta baja. La escalera se queda prendida 5 minutos.",
+      appliances: "Aparatos y limpieza", appliancesSt: "2 trabajando",
+      a_wash: "Lavadora", a_washd: "Lavando · faltan 23 min", a_dry: "Secadora", a_dryd: "Terminó · la ropa está seca",
+      a_dish: "Lavavajillas", a_dishd: "Limpio · ¿ya lo vaciaste?", a_dishb: "Ya lo vacié", a_heat: "Calentador", a_heatd: "Listo · agua caliente",
+      a_robot: "Aspiradora robot", a_robotd: "Limpiando la cocina · 64 %", a_rooms: "Cuartos", a_go: "Limpiar",
       demo: "Vista de ejemplo · datos de demostración",
       light: "Iluminación", lightSt: "{n} luces encendidas", lightNone: "Todo apagado",
       scenes: "Escenas", rooms: "Cuartos", tap: "Toca un cuarto para prender o apagar",
@@ -24,6 +39,21 @@
       back: "Atrás", home: "Inicio", menu: "Menú", vol: "Volumen", rooms2: "Sala · Recámara · Bocinas",
     },
     en: {
+      console: "Entry screen", consoleSt: "3 home · all locked up", c_date: "Tuesday, December 1", c_weather: "24° · Sunny",
+      c_today: "Today", c_ev1: "Swim class", c_ev1h: "5:00 p.m.", c_ev2: "Dinner with the grandparents", c_ev2h: "8:00 p.m.",
+      c_shop: "Shopping", c_shopd: "5 items · milk, eggs, coffee…", c_bye: "Goodbye", c_byed: "Turns everything off as you leave",
+      sc_party: "Party",
+      weather: "Weather", weatherSt: "Sunny · 24°", w_alert: "Strong wind this afternoon · bring in the patio cushions", w_feels: "Feels like 26° · humidity 48 %",
+      w_in: "Inside", w_in1: "Living room 23°", w_in2: "Bedrooms 22°",
+      d0: "Today", d1: "Wed", d2: "Thu", d3: "Fri", d4: "Sat",
+      voice: "Voice", voiceSt: "Español · English · Siri",
+      v1: "Add milk to the list", v1r: "Done, I added milk to Shopping.",
+      v2: "How much gas is left?", v2r: "72 %. That's about 41 days.",
+      v3: "Good night", v3r: "Downstairs is off. The stairs stay on for 5 minutes.",
+      appliances: "Appliances & cleaning", appliancesSt: "2 running",
+      a_wash: "Washer", a_washd: "Washing · 23 min left", a_dry: "Dryer", a_dryd: "Done · clothes are dry",
+      a_dish: "Dishwasher", a_dishd: "Clean · emptied it yet?", a_dishb: "I emptied it", a_heat: "Water heater", a_heatd: "Ready · hot water",
+      a_robot: "Robot vacuum", a_robotd: "Cleaning the kitchen · 64 %", a_rooms: "Rooms", a_go: "Clean",
       demo: "Example view · demo data",
       light: "Lighting", lightSt: "{n} lights on", lightNone: "All off",
       scenes: "Scenes", rooms: "Rooms", tap: "Tap a room to turn it on or off",
@@ -54,6 +84,19 @@
     tank: ic('<path d="M12 2.7 6.3 9.5a7.5 7.5 0 1 0 11.4 0z"/>'),
     energy: ic('<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'),
     av: ic('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+    console: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M7 9h4M7 12h6"/>'),
+    weather: ic('<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/>'),
+    voice: ic('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>'),
+    appliances: ic('<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/>'),
+    sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    cloud: ic('<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/>'),
+    wind: ic('<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>'),
+    rain: ic('<path d="M17.5 15a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 9 3 3 0 0 0 6 15zM8 19l-1 2M12 19l-1 2M16 19l-1 2"/>'),
+    cal: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'),
+    cart: ic('<circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/>'),
+    door: ic('<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h20M13 4 6 6v14M10 12v.01"/>'),
+    robot: ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'),
+    flame: ic('<path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7z"/>'),
     bell: ic('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'),
     box: ic('<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>'),
     walk: ic('<circle cx="13" cy="4" r="2"/><path d="m9 20 3-6 3 3v4M6 12l3-4 4 1 3 3"/>'),
@@ -67,6 +110,38 @@
   const SCENES = { sc_movie: { r_sala: 15 }, sc_dinner: { r_comedor: 70, r_cocina: 50, r_sala: 30, r_porche: 100 }, sc_night: { r_porche: 30 },
                    sc_all: Object.fromEntries(ROOMS.map(([r]) => [r, 100])) };
   const S = {
+    console: () => `${head("console", t("consoleSt"))}
+      <div class="console">
+        <div class="tile c-clock"><div class="clock">7:42 <small>p.m.</small></div><small>${t("c_date")}</small>
+          <div class="c-wx">${I.sun}<b>${t("c_weather")}</b></div></div>
+        <div class="tile c-photo"><span class="ph"></span></div>
+        <div class="tile"><div class="row-i">${I.cal}<b>${t("c_today")}</b></div>
+          <div class="ev"><span>${t("c_ev1")}</span><small>${t("c_ev1h")}</small></div><div class="ev"><span>${t("c_ev2")}</span><small>${t("c_ev2h")}</small></div></div>
+        <div class="tile"><div class="row-i">${I.cart}<b>${t("c_shop")}</b></div><small>${t("c_shopd")}</small></div>
+      </div>
+      <div class="g g4" style="margin-top:10px">${["sc_movie", "sc_dinner", "sc_night", "sc_party"].map((k, i) =>
+        `<div class="tile scene s${i}"><b>${t(k)}</b></div>`).join("")}</div>
+      <button class="pill on bye" id="bye">${I.door}<span>${t("c_bye")}</span><small>${t("c_byed")}</small></button>${note()}`,
+    weather: () => `${head("weather", t("weatherSt"))}
+      <div class="tile w-alert">${I.wind}<b>${t("w_alert")}</b></div>
+      <div class="g g2" style="margin-top:10px"><div class="tile w-now"><span class="w-ic">${I.sun}</span><div><div class="big">24°</div><small>${t("w_feels")}</small></div></div>
+        <div class="tile"><small>${t("w_in")}</small><b>${t("w_in1")}</b><b>${t("w_in2")}</b></div></div>
+      <div class="g w-days" style="margin-top:10px">${[["d0", "sun", 27, 15], ["d1", "wind", 23, 14], ["d2", "cloud", 22, 13], ["d3", "rain", 19, 12], ["d4", "sun", 25, 14]].map(([d, i, h, l]) =>
+        `<div class="tile day"><small>${t(d)}</small><span class="w-ic">${I[i]}</span><b>${h}°</b><small>${l}°</small></div>`).join("")}</div>${note()}`,
+    voice: () => `${head("voice", t("voiceSt"))}
+      <div class="chat">${[["v1", "v1r"], ["v2", "v2r"], ["v3", "v3r"]].map(([q, a], i) =>
+        `<div class="msg me" style="animation-delay:${i * 2.2}s">${t(q)}</div><div class="msg house" style="animation-delay:${i * 2.2 + 1}s">${t(a)}</div>`).join("")}</div>
+      <div class="mic"><span>${I.voice}</span></div>${note()}`,
+    appliances: () => `${head("appliances", t("appliancesSt"))}
+      <div class="g g2">
+        ${apl("a_wash", "a_washd", 62, "run")}${apl("a_dry", "a_dryd", 100, "done")}
+        <div class="tile apl done"><div class="ring" style="--p:100"><span>${I.appliances}</span></div><div><b>${t("a_dish")}</b><small>${t("a_dishd")}</small>
+          <button class="pill mini" id="dish">${t("a_dishb")}</button></div></div>
+        ${apl("a_heat", "a_heatd", 100, "ok", I.flame)}
+      </div>
+      <div class="tile robot" style="margin-top:10px"><div class="ring run" style="--p:64"><span>${I.robot}</span></div><div style="flex:1">
+        <b>${t("a_robot")}</b><small>${t("a_robotd")}</small>
+        <div class="chips2">${["r_cocina", "r_sala", "r_comedor", "r_recibidor"].map((r, i) => `<span class="${i < 2 ? "on" : ""}">${t(r)}</span>`).join("")}</div></div></div>${note()}`,
     light: () => `${head("light", "")}
       <div class="sec-label">${t("scenes")}</div>
       <div class="g g4">${Object.keys(SCENES).map(s => `<button class="pill" data-scene="${s}">${t(s)}</button>`).join("")}</div>
@@ -113,6 +188,9 @@
       <div class="g g2" style="margin-top:12px"><button class="pill">🔉 ${t("vol")} −</button><button class="pill">🔊 ${t("vol")} +</button></div>
       <p class="demo-note">${t("rooms2")}</p>${note()}`,
   };
+  function apl(k, d, p, st, icon) {
+    return `<div class="tile apl ${st}"><div class="ring${st === "run" ? " run" : ""}" style="--p:${p}"><span>${icon || I.appliances}</span></div><div><b>${t(k)}</b><small>${t(d)}</small></div></div>`;
+  }
   function stat(k, big, d, pct, color) {
     return `<div class="tile"><small>${t(k)}</small><div class="big">${big}</div><small>${t(d)}</small><div class="bar"><i style="width:${pct}%;background:${color}"></i></div></div>`;
   }
@@ -170,6 +248,10 @@
       setTimeout(() => { gb.textContent = t("opened"); app.querySelector("#gs").textContent = "✓ " + t("opened"); }, 2400);
       setTimeout(() => { gv.classList.remove("open"); gb.textContent = t("open"); gb.disabled = false; }, 6500);
     }
+    const bye = e.target.closest("#bye");
+    if (bye) { bye.classList.add("done"); bye.querySelector("small").textContent = "✓"; }
+    const dish = e.target.closest("#dish");
+    if (dish) { const tl = dish.closest(".apl"); tl.classList.remove("done"); tl.querySelector("small").textContent = "—"; dish.remove(); }
     const pad = e.target.closest(".pad button");
     if (pad) { pad.classList.add("hit"); setTimeout(() => pad.classList.remove("hit"), 180); }
   });
