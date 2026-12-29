@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productos, próximamente · Baja Smart Home</title>
+<meta name="description" content="Próximamente: hub de la casa, monitor de gas y agua, y bocinas de voz de Baja Smart Home. Regístrate para saber cuándo estén listos.">
+<link rel="canonical" href="https://bajasmarthome.com/productos.html">
+<meta property="og:title" content="Productos, próximamente · Baja Smart Home">
+<meta property="og:description" content="Hub de la casa, monitor de gas y agua, y bocinas de voz. Regístrate para saber cuándo estén listos.">
+<meta name="theme-color" content="#0e2a3b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bajasmarthome.com/productos.html">
+<meta property="og:site_name" content="Baja Smart Home">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://bajasmarthome.com/assets/products/spk-hero.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1250">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a3b'/%3E%3Cg transform='translate(5.3 5.7) scale(.834)'%3E%3Cpath fill='%23f2b04c' d='M8 25.8A5 5 0 0 1 9.78 21.98L28.78 5.98A5 5 0 0 1 35.22 5.98L54.22 21.98A5 5 0 0 1 56 25.8V34.6C51.63 34.6 48.37 39.4 44 39.4S36.37 34.6 32 34.6 24.37 39.4 20 39.4 12.37 34.6 8 34.6Z'/%3E%3Cpath fill='%23f4f1ea' d='M21.32 39.26A11.5 11.5 0 1 1 42.68 39.26C38.95 38.46 35.92 34.6 32 34.6S25.05 38.46 21.32 39.26Z'/%3E%3Cpath fill='%2363c3c9' d='M8 38.1C12.37 38.1 15.63 42.9 20 42.9S27.63 38.1 32 38.1 39.63 42.9 44 42.9 51.63 38.1 56 38.1V43.6C51.63 43.6 48.37 48.4 44 48.4S36.37 43.6 32 43.6 24.37 48.4 20 48.4 12.37 43.6 8 43.6ZM8 47.1C12.37 47.1 15.63 51.9 20 51.9S27.63 47.1 32 47.1 39.63 51.9 44 51.9 51.63 47.1 56 47.1V53A5 5 0 0 1 51 58H13A5 5 0 0 1 8 53Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e2a3b; --ink-2: #3c5566; --muted: #6b7f8c;
+  --sand: #f7f1e8; --sand-2: #efe5d6; --card: #ffffff; --line: #e3d8c8;
+  --ocean: #1f7a8c; --sea: #63c3c9; --sun: #f2b04c; --sunset: #e5734a;
+  --ok: #2f8f5b; --err: #c2442d;
+  --radius: 18px; --shadow: 0 10px 30px rgba(14, 42, 59, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand { font-family: Outfit, Inter, sans-serif; letter-spacing: -.01em; }
+a { color: var(--ocean); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+header { position: sticky; top: 0; z-index: 10; background: rgba(247, 241, 232, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; color: var(--ink); }
+.brand svg { width: 34px; height: 34px; }
+.nav { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+.lang button { border: 0; background: none; padding: 6px 12px; font: 600 13px Inter, sans-serif; color: var(--ink-2); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 22px;
+  font: 700 15px Outfit, Inter, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn-primary { background: var(--sunset); color: #fff; box-shadow: 0 6px 18px rgba(229, 115, 74, .35); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-small { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 520px) { .nav .btn-small { display: none; } }
+
+/* intro */
+.intro { background: linear-gradient(160deg, #0e2a3b 0%, #164257 55%, #1f7a8c 100%); color: #fff; padding: 56px 0 60px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2); font-size: 13px; font-weight: 600; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(242, 176, 76, .25); }
+.intro h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.08; margin: 18px 0 16px; font-weight: 800; }
+.intro p { font-size: 18px; color: rgba(255, 255, 255, .82); max-width: 600px; margin: 0; }
+
+/* sections */
+section { padding: 72px 0; }
+.kicker { font: 700 13px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ocean); margin: 0 0 8px; }
+h2 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; margin: 0 0 12px; }
+.sub { color: var(--ink-2); max-width: 640px; margin: 0 0 36px; font-size: 17px; }
+.alt { background: var(--sand-2); }
+
+/* products */
+section, .product { scroll-margin-top: 64px; }
+.product { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 48px; align-items: center; }
+.product + .product { margin-top: 80px; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pics img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.pics img:first-child, .n2 img { grid-column: 1 / -1; }
+.n2 img + img { aspect-ratio: 16 / 9; object-fit: cover; }
+.product .sub { margin-bottom: 16px; }
+.product ul { margin: 0 0 24px; padding-left: 20px; } .product li { margin: 8px 0; } .product li::marker { color: var(--ocean); }
+.btn-line { border: 2px solid var(--ink); color: var(--ink); } .btn-line:hover { background: var(--ink); color: #fff; }
+.note { margin: 64px 0 0; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 860px) { .product { grid-template-columns: 1fr; } .product + .product { margin-top: 64px; } }
+
+/* form */
+.signup { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+@media (max-width: 860px) { .signup { grid-template-columns: 1fr; } }
+form { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+label { display: block; font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+label .opt { font-weight: 500; color: var(--muted); }
+.field { margin-bottom: 16px; }
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 16px Inter, sans-serif; color: var(--ink); background: #fffdf9; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: transparent; }
+textarea { min-height: 96px; resize: vertical; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fffdf9; font-size: 14px; cursor: pointer; user-select: none; }
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--sea); outline-offset: 2px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); margin: 4px 0 18px; }
+.consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--ink); flex: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.status { margin-top: 14px; font-size: 15px; font-weight: 600; min-height: 1em; }
+.status.ok { color: var(--ok); } .status.err { color: var(--err); }
+.thanks { text-align: center; padding: 30px 10px; }
+.thanks svg { width: 56px; height: 56px; color: var(--ok); }
+.thanks h3 { font-size: 24px; margin: 10px 0 6px; }
+.thanks p { color: var(--ink-2); margin: 0; }
+
+footer { background: var(--ink); color: rgba(255, 255, 255, .75); padding: 40px 0; font-size: 14px; }
+footer .wrap { display: grid; gap: 18px; }
+footer .brand { color: #fff; }
+footer details summary { cursor: pointer; color: #fff; font-weight: 600; }
+footer details p { max-width: 760px; }
+[hidden] { display: none !important; }
+footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Baja Smart Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e2a3b"/><g transform="translate(5.3 5.7) scale(.834)"><path fill="#f2b04c" d="M8 25.8A5 5 0 0 1 9.78 21.98L28.78 5.98A5 5 0 0 1 35.22 5.98L54.22 21.98A5 5 0 0 1 56 25.8V34.6C51.63 34.6 48.37 39.4 44 39.4S36.37 34.6 32 34.6 24.37 39.4 20 39.4 12.37 34.6 8 34.6Z"/><path fill="#f4f1ea" d="M21.32 39.26A11.5 11.5 0 1 1 42.68 39.26C38.95 38.46 35.92 34.6 32 34.6S25.05 38.46 21.32 39.26Z"/><path fill="#63c3c9" d="M8 38.1C12.37 38.1 15.63 42.9 20 42.9S27.63 38.1 32 38.1 39.63 42.9 44 42.9 51.63 38.1 56 38.1V43.6C51.63 43.6 48.37 48.4 44 48.4S36.37 43.6 32 43.6 24.37 48.4 20 48.4 12.37 43.6 8 43.6ZM8 47.1C12.37 47.1 15.63 51.9 20 51.9S27.63 47.1 32 47.1 39.63 51.9 44 51.9 51.63 47.1 56 47.1V53A5 5 0 0 1 51 58H13A5 5 0 0 1 8 53Z"/></g></svg>
+      Baja Smart Home
+    </a>
+    <div class="nav">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary btn-small" href="#registro" data-i18n="nav.cta">Regístrate</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="intro">
+    <div class="wrap">
+      <span class="badge"><i></i><span data-i18n="hero.badge">Próximamente</span></span>
+      <h1 data-i18n="hero.title">Productos para una casa inteligente</h1>
+      <p data-i18n="hero.lead">Estamos diseñando nuestros propios equipos para que funcionen juntos y se vean bien en tu casa. Esto es lo que hará cada uno.</p>
+    </div>
+  </div>
+
+  <section id="productos">
+    <div class="wrap">
+      <article class="product" id="hub">
+        <div class="pics n2">
+          <img src="assets/products/hub-hero.jpg" width="2000" height="1250" alt="Hub azul marino con el logo en la tapa, ventilas en forma de olas y puertos de red y USB" data-i18n-alt="p.hub.a1">
+          <img src="assets/products/hub-ports.jpg" width="1600" height="1200" loading="lazy" alt="Hub visto por atrás, con los puertos de corriente, video, red y USB" data-i18n-alt="p.hub.a2">
+        </div>
+        <div>
+          <h2 data-i18n="p.hub.t">Hub de la casa</h2>
+          <p class="sub" data-i18n="p.hub.d">El cerebro de tu casa inteligente, en una caja pequeña que se ve bien en la sala.</p>
+          <ul>
+            <li data-i18n="p.hub.f1">Reúne luces, seguridad, clima, música y aparatos en una sola app</li>
+            <li data-i18n="p.hub.f2">Crea escenas y rutinas, como apagar todo al decir «buenas noches»</li>
+            <li data-i18n="p.hub.f3">Vive dentro de tu casa: si se cae el internet, luces y sensores siguen funcionando</li>
+          </ul>
+          <a class="btn btn-line" href="#registro" data-pick="hub" data-i18n="p.pick">Me interesa</a>
+        </div>
+      </article>
+      <article class="product" id="monitor-gas-agua">
+        <div class="pics n1">
+          <img src="assets/products/ins-wall.jpg" width="2000" height="1250" loading="lazy" alt="Placa blanca lisa en la pared, con entrada USB-C y una pequeña luz verde" data-i18n-alt="p.tank.a1">
+        </div>
+        <div>
+          <h2 data-i18n="p.tank.t">Monitor de gas y agua</h2>
+          <p class="sub" data-i18n="p.tank.d">Sabes cuánto queda en el tanque de gas y en el tinaco sin subir a la azotea.</p>
+          <ul>
+            <li data-i18n="p.tank.f1">Muestra los dos niveles en la app de tu casa</li>
+            <li data-i18n="p.tank.f2">Te avisa antes de que se acaben</li>
+            <li data-i18n="p.tank.f3">Queda dentro de la pared: solo se ven una placa lisa, la corriente USB-C y una luz de estado</li>
+          </ul>
+          <a class="btn btn-line" href="#registro" data-pick="monitor_gas_agua" data-i18n="p.pick">Me interesa</a>
+        </div>
+      </article>
+      <article class="product" id="bocina-habitaciones">
+        <div class="pics n3">
+          <img src="assets/products/spk-hero.jpg" width="2000" height="1250" loading="lazy" alt="Bocina alta azul marino con esquinas suaves, el logo y aberturas en forma de olas" data-i18n-alt="p.room.a1">
+          <img src="assets/products/spk-top.jpg" width="1600" height="1200" loading="lazy" alt="Parte superior con anillo de luz y botones de volumen, acción y silencio" data-i18n-alt="p.room.a2">
+          <img src="assets/products/spk-back.jpg" width="1600" height="1200" loading="lazy" alt="Parte trasera con la corriente y la salida de audio abajo" data-i18n-alt="p.room.a3">
+        </div>
+        <div>
+          <h2 data-i18n="p.room.t">Bocina para habitaciones</h2>
+          <p class="sub" data-i18n="p.room.d">Voz y música para la recámara, la cocina o la sala.</p>
+          <ul>
+            <li data-i18n="p.room.f1">Controla tu casa con la voz y escucha la respuesta</li>
+            <li data-i18n="p.room.f2">Toca Spotify y otros servicios de música con nuestro hub</li>
+            <li data-i18n="p.room.f3">Se agrupa con otras para oír la misma música en varios cuartos</li>
+            <li data-i18n="p.room.f4">Tiene salida de audio para conectar bocinas más grandes</li>
+            <li data-i18n="p.room.f5">Un botón arriba silencia el micrófono</li>
+          </ul>
+          <a class="btn btn-line" href="#registro" data-pick="bocina_habitaciones" data-i18n="p.pick">Me interesa</a>
+        </div>
+      </article>
+      <article class="product" id="bocina-de-voz">
+        <div class="pics n2">
+          <img src="assets/products/vs-hero.jpg" width="2000" height="1250" loading="lazy" alt="Bocina baja azul marino con un botón redondo dentro de un anillo de luz" data-i18n-alt="p.voice.a1">
+          <img src="assets/products/vs-back.jpg" width="1600" height="1200" loading="lazy" alt="Parte trasera con ventilas en forma de olas, corriente USB-C y salida de audio" data-i18n-alt="p.voice.a2">
+        </div>
+        <div>
+          <h2 data-i18n="p.voice.t">Bocina de voz</h2>
+          <p class="sub" data-i18n="p.voice.d">Pequeña y plana, para hablar con tu casa desde cualquier cuarto.</p>
+          <ul>
+            <li data-i18n="p.voice.f1">Da órdenes por voz y escucha la respuesta</li>
+            <li data-i18n="p.voice.f2">Un solo botón grande para hablar o detenerla</li>
+            <li data-i18n="p.voice.f3">Un anillo de luz te muestra cuándo está escuchando</li>
+            <li data-i18n="p.voice.f4">Conéctala a bocinas más grandes para oír música</li>
+            <li data-i18n="p.voice.f5">Un control a un lado le indica que deje de escuchar</li>
+          </ul>
+          <a class="btn btn-line" href="#registro" data-pick="bocina_de_voz" data-i18n="p.pick">Me interesa</a>
+        </div>
+      </article>
+      <p class="note" data-i18n="note">Diseños en desarrollo. Las imágenes son generadas por computadora y los productos finales pueden cambiar.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="registro">
+    <div class="wrap signup">
+      <div>
+        <p class="kicker" data-i18n="form.kicker">Lista de espera · Productos</p>
+        <h2 data-i18n="form.title">Sé de los primeros</h2>
+        <p class="sub" data-i18n="form.sub">Dinos qué productos te interesan y te escribimos cuando estén listos. Sin compromiso.</p>
+      </div>
+      <form id="f" novalidate>
+        <div id="fields">
+          <div class="row">
+            <div class="field"><label for="nombre" data-i18n="l.name">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="telefono"><span data-i18n="l.phone">WhatsApp / teléfono</span> <span class="opt" data-i18n="l.opt">(opcional)</span></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel"></div>
+          </div>
+          <div class="field"><label for="email" data-i18n="l.email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="row">
+            <div class="field"><label for="situacion" data-i18n="l.status">Tu casa en Tossá</label>
+              <select id="situacion" name="situacion">
+                <option value="vivo" data-i18n="o.live">Ya vivo ahí</option>
+                <option value="entrega" data-i18n="o.soon">Me la entregan pronto</option>
+                <option value="interesado" data-i18n="o.looking">Estoy pensando en comprar</option>
+                <option value="otra_zona" data-i18n="o.other">Mi casa está en otro lugar</option>
+              </select></div>
+            <div class="field"><label for="idioma" data-i18n="l.lang">Idioma preferido</label>
+              <select id="idioma" name="idioma"><option value="es">Español</option><option value="en">English</option></select></div>
+          </div>
+          <fieldset>
+            <legend data-i18n="l.interests">¿Qué te interesa?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="intereses" value="hub"><span data-i18n="p.hub.t">Hub de la casa</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="monitor_gas_agua"><span data-i18n="p.tank.t">Monitor de gas y agua</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="bocina_habitaciones"><span data-i18n="p.room.t">Bocina para habitaciones</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="bocina_de_voz"><span data-i18n="p.voice.t">Bocina de voz</span></label>
+              <label class="chip"><input type="checkbox" name="intereses" value="todo"><span data-i18n="o.all">Todo</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="mensaje"><span data-i18n="l.msg">Algo que quieras contarnos</span> <span class="opt" data-i18n="l.opt">(opcional)</span></label><textarea id="mensaje" name="mensaje"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="sitio">Sitio</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input type="checkbox" id="acepto" name="acepto" value="si" required><span data-i18n-html="l.consent">Acepto que Baja Smart Home use estos datos solo para contactarme sobre sus productos y servicios. <a href="#privacidad">Aviso de privacidad</a>.</span></label>
+          <button class="btn btn-primary" type="submit" id="enviar" data-i18n="l.submit">Registrarme</button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="thanks" id="thanks" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+          <h3 data-i18n="t.title">¡Listo, ya estás en la lista!</h3>
+          <p data-i18n="t.body">Te escribiremos cuando los productos estén listos.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Baja Smart Home</span>
+    <span data-i18n="foot.tag">Automatización del hogar y audio/video · Tijuana, Baja California</span>
+    <a href="./" data-i18n="foot.home">Página principal</a>
+    <details id="privacidad">
+      <summary data-i18n="priv.t">Aviso de privacidad</summary>
+      <p data-i18n="priv.d">Baja Smart Home recaba tu nombre, correo, teléfono (opcional) y tus intereses únicamente para avisarte sobre nuestros productos e instalaciones y darte seguimiento. No vendemos ni compartimos tus datos con terceros. Puedes pedir que los corrijamos o eliminemos en cualquier momento respondiendo a cualquiera de nuestros mensajes.</p>
+    </details>
+    <small>© <span id="yr">2026</span> Baja Smart Home</small>
+  </div>
+</footer>
+
+<script>
+// The form, its script and the shared styles are copies of the ones in index.html: change both pages together.
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbw_Z-9RuAJCkCCSCltFn0rv1p2pOICqnvYRjZZ8DSUldmrtv_j0ZJ8FuGB_2kQPiJJMuw/exec";
+
+const EN = {
+  "nav.cta": "Sign up",
+  "l.name": "Name",
+  "l.phone": "WhatsApp / phone",
+  "l.opt": "(optional)",
+  "l.email": "Email",
+  "l.status": "Your Tossá home",
+  "o.live": "I live there",
+  "o.soon": "Getting the keys soon",
+  "o.looking": "Thinking about buying",
+  "l.lang": "Preferred language",
+  "l.interests": "What interests you?",
+  "o.all": "Everything",
+  "l.msg": "Anything you'd like to tell us",
+  "l.submit": "Sign me up",
+  "t.title": "Done, you're on the list!",
+  "foot.tag": "Home automation and audio/video · Tijuana, Baja California",
+  "priv.t": "Privacy notice",
+  "err.required": "Please fill in your name, a valid email and accept the privacy notice.",
+  "err.send": "We couldn't send it. Please try again in a moment.",
+  "sending": "Sending…",
+  "p.hub.t": "Home hub",
+  "p.hub.d": "The brain of your smart home, in a small box that looks good in the living room.",
+  "p.hub.a1": "Navy hub with the logo on the lid, wave-shaped vents, and network and USB ports",
+  "p.hub.a2": "The hub from behind, with its power, video, network and USB ports",
+  "p.hub.f1": "Brings lights, security, climate, music and appliances into one app",
+  "p.hub.f2": "Runs scenes and routines, like turning everything off when you say “good night”",
+  "p.hub.f3": "Lives inside your home: if the internet drops, lights and sensors keep working",
+  "p.tank.t": "Gas and water monitor",
+  "p.tank.d": "Know what is left in your gas tank and rooftop water tank without climbing to the roof.",
+  "p.tank.a1": "Plain white wall plate with a USB-C socket and a small green light",
+  "p.tank.f1": "Shows both levels in your home app",
+  "p.tank.f2": "Lets you know before they run out",
+  "p.tank.f3": "Sits inside the wall: all you see is a plain plate, USB-C power and a status light",
+  "p.room.t": "Room speaker",
+  "p.room.d": "Voice and music for the bedroom, kitchen or living room.",
+  "p.room.a1": "Tall navy speaker with soft corners, the logo and wave-shaped openings",
+  "p.room.a2": "Top with a light ring and volume, action and mute buttons",
+  "p.room.a3": "Back with power and audio output at the bottom",
+  "p.room.f1": "Control your home by voice and hear the reply",
+  "p.room.f2": "Plays Spotify and other music services with our hub",
+  "p.room.f3": "Groups with others for the same music in several rooms",
+  "p.room.f4": "Has an audio output for connecting bigger speakers",
+  "p.room.f5": "A button on top mutes the microphone",
+  "p.voice.t": "Voice speaker",
+  "p.voice.d": "Small and flat, for talking to your home from any room.",
+  "p.voice.a1": "Low navy speaker with one round button inside a light ring",
+  "p.voice.a2": "Back with wave-shaped vents, USB-C power and audio output",
+  "p.voice.f1": "Give voice commands and hear the reply",
+  "p.voice.f2": "One big button to talk or to stop it",
+  "p.voice.f3": "A light ring shows when it is listening",
+  "p.voice.f4": "Plug it into bigger speakers to play music",
+  "p.voice.f5": "A slider on the side tells it to stop listening",
+  "title": "Coming soon products · Baja Smart Home",
+  "hero.badge": "Coming soon",
+  "hero.title": "Products for a smart home",
+  "hero.lead": "We are designing our own devices to work together and look good in your home. This is what each one will do.",
+  "note": "Designs in development. The pictures are computer-generated and the final products may change.",
+  "p.pick": "I’m interested",
+  "form.kicker": "Waitlist · Products",
+  "form.title": "Be one of the first",
+  "form.sub": "Tell us which products interest you and we’ll write when they’re ready. No commitment.",
+  "o.other": "My home is somewhere else",
+  "l.consent": "I agree that Baja Smart Home may use this information only to contact me about its products and services. <a href=\"#privacidad\">Privacy notice</a>.",
+  "t.body": "We’ll write when the products are ready.",
+  "foot.home": "Home page",
+  "priv.d": "Baja Smart Home collects your name, email, phone (optional) and interests only to let you know about our products and installs and to follow up. We don't sell or share your data. You can ask us to correct or delete it at any time by replying to any of our messages.",
+};
+const ES_EXTRA = { "err.required": "Escribe tu nombre, un correo válido y acepta el aviso de privacidad.",
+  "err.send": "No pudimos enviarlo. Intenta de nuevo en un momento.", "sending": "Enviando…" };
+
+// Spanish comes from the page itself; keep a copy so the toggle can switch back.
+const ES = { ...ES_EXTRA, title: document.title };
+document.querySelectorAll("[data-i18n]").forEach(el => ES[el.dataset.i18n] ??= el.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(el => ES[el.dataset.i18nHtml] ??= el.innerHTML);
+document.querySelectorAll("[data-i18n-alt]").forEach(el => ES[el.dataset.i18nAlt] ??= el.alt);
+let lang = "es";
+const tr = k => (lang === "en" ? EN : ES)[k] ?? ES[k] ?? k;
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = tr(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = tr(el.dataset.i18nAlt); });
+  document.title = tr("title");
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  document.getElementById("idioma").value = l;
+  try { localStorage.setItem("bsh-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem("bsh-lang"); } catch (e) {}
+const start = saved || (/^en\b/i.test(navigator.language || "") ? "en" : "es");
+if (start !== "es") setLang(start);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+
+// "Me interesa" ticks that product in the form.
+document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => {
+  const box = document.querySelector(`input[name="intereses"][value="${a.dataset.pick}"]`);
+  if (box) box.checked = true;
+}));
+
+const form = document.getElementById("f"), status = document.getElementById("status"), btn = document.getElementById("enviar");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  status.className = "status"; status.textContent = "";
+  const d = new FormData(form);
+  if (d.get("sitio")) return;                                   // spam bot filled the hidden field
+  const email = (d.get("email") || "").trim();
+  if (!(d.get("nombre") || "").trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !d.get("acepto")) {
+    status.className = "status err"; status.textContent = tr("err.required"); return;
+  }
+  const body = new URLSearchParams();
+  for (const k of ["nombre", "email", "telefono", "situacion", "idioma", "mensaje", "acepto"]) body.append(k, (d.get(k) || "").toString().trim());
+  body.append("intereses", "Productos: " + (d.getAll("intereses").join(", ") || "sin elegir"));   // tells these sign-ups apart from the main page's
+  body.append("idioma_pagina", lang);
+  btn.disabled = true; status.textContent = tr("sending");
+  try {
+    if (!FORM_ENDPOINT) throw new Error("no endpoint");
+    // Apps Script answers with a redirect the browser can't read cross-origin; no-cors still delivers the POST.
+    await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body });
+    document.getElementById("fields").hidden = true;
+    document.getElementById("thanks").hidden = false;
+  } catch (err) {
+    status.className = "status err"; status.textContent = tr("err.send"); btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
